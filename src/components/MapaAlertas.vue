@@ -29,12 +29,10 @@ onMounted(async () => {
     alertas.value = (await getAlertas(isleStore.isle)).data;
 
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '',
-        subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
-        minZoom: 9, // 👈 límite mínimo
-        maxNativeZoom: 19
+        minZoom: 9
     }).addTo(map.value!);
 
 

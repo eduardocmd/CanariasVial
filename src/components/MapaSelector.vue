@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, defineEmits } from 'vue';
+import { ref, onMounted } from 'vue';
 import L from 'leaflet';
 import { useIsleStore } from '@/stores/isle'
 const emit = defineEmits(['coordenadas-seleccionadas']);
@@ -25,12 +25,10 @@ const center = ref<[number, number]>([28.4696, -16.2536]); // Tipo LatLngTuple
 onMounted(() => {
     map.value = L.map('map').setView(center.value, zoom.value);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors & Carto',
-        subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
-        minZoom: 9, // 👈 límite mínimo
-        maxNativeZoom: 19
+        minZoom: 9
     }).addTo(map.value!);
 
 
