@@ -1,0 +1,43 @@
+services:
+  server:
+    build:
+      context: ./AlertasTraficoServer
+      dockerfile: Dockerfile
+    container_name: canariasvial-server
+    restart: unless-stopped
+    env_file:
+      - path: ./AlertasTraficoServer/.env
+        required: false
+      - path: ./.env
+        required: false
+    ports:
+      - "${PORT:-3000}:3000"
+
+  web:
+    build:
+      context: ./CanariasVial
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_Web_IP: ${VITE_APP_Web_IP:-/api}
+    container_name: canariasvial-web
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+  # MongoDB local opcional: arrancar con `docker compose --profile local-db up -d`
+  mongo:
+    image: mongo:7
+    container_name: canariasvial-mongo
+    profiles:
+      - local-db
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+

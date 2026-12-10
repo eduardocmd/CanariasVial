@@ -54,7 +54,8 @@ const router = createRouter({
 
     },
     {
-      path: '/bot/adminmemu',
+      path: '/admin',
+      alias: '/bot/adminmemu',
       name: 'bot-adminmemu',
       component: AdminMenu,
       meta: { hideHeader: true, noCache: true }

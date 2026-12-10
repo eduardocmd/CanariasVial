@@ -1,0 +1,12 @@
+{
+    "dev": {
+        "botConfig": {
+            "alets": true
+        }
+    },
+    "prod": {
+        "botConfig": {
+            "alets": true
+        }
+    }
+}

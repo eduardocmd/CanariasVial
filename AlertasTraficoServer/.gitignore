@@ -1,0 +1,13 @@
+.env*
+node_modules
+build
+npm-debug.log
+.nyc
+dist
+.env
+.DS_Store
+bot.log
+filtro.json
+registro.log
+errores.log
+ultimosTweets.json

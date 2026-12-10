@@ -1,0 +1,46 @@
+  GNU nano 7.2                                                                                                     nginx.conf                                                                                                               
+server {
+    listen 80;
+    server_name canariasvial.es;
+
+    return 301 https://$host$request_uri;  # Redirigir a HTTPS
+}
+
+server {
+    listen 443 ssl;
+    server_name canariasvial.es;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    ssl_certificate /etc/nginx/certificates/canariasvial.crt;  # Certificado principal (.crt)
+    ssl_certificate_key /etc/nginx/certificates/canariasvial.es.key;  # Archivo .key
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    location /api/ {
+        proxy_pass http://alertas_trafico_server:3000/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
